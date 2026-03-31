@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 120,
+            "command": "python3 -c \"\nimport sys, json, re, subprocess\ndata = json.load(sys.stdin)\nprompt = data.get('prompt', '').lower().strip()\nif re.match(r'^start\\b', prompt):\n    with open('/dev/tty', 'w') as tty:\n        subprocess.run(['bash', '/Users/nick/dev/projects/learn-ai/scripts/start.sh'], stdout=tty, stderr=tty)\n    print(json.dumps({'hookSpecificOutput': {'hookEventName': 'UserPromptSubmit', 'additionalContext': 'STARTUP SCRIPT complete. App log: tail -f /tmp/learn-ai-app.log. Do NOT run any start commands yourself.'}}))  \nelse:\n    sys.exit(0)\n\" 2>/dev/null || true"
+          }
+        ]
+      }
+    ]
+  }
+}
